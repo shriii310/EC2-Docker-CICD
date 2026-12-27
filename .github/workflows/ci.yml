@@ -11,7 +11,7 @@ on:
 
 jobs:
   test:
-    name: Run Python Unit Tests
+    name: Run Tests and Build Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -31,3 +31,7 @@ jobs:
       - name: Run Unit Tests
         run: |
           python -m unittest discover -s tests -v
+
+      - name: Build Docker Image
+        run: |
+          docker build -t ec2-docker-cicd:${{ github.sha }} .
